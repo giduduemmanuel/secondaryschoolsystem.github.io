@@ -7508,6 +7508,12 @@ function buildReportCards(learners, cls, stream, year, term, displayExams, selSu
     return `<div class="rc-wrap" style="${idx > 0 ? 'margin-top:32px' : ''}">
       <!-- EMAIL CONTROLS -->
       <div class="rc-email-controls" style="display:none;">
+        <div style="display:flex;align-items:center;gap:8px"><strong>${l.name}</strong></div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <input type="email" class="rc-email-input" placeholder="Parent email" value="${l.email || ''}" style="width:200px;padding:6px 10px;border:1px solid var(--border);border-radius:6px;font-size:13px">
+          <button class="btn btn-sm" onclick="emailIndividualReport('${l.id}','${l.name.replace(/'/g,"\\'")}',this)">📧 Send</button>
+        </div>
+      </div>
       <!-- HEADER -->
       <div class="rc-header-outer">
         <div class="rc-header-inner">
